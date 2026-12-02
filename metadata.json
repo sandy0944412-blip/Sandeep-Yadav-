@@ -1,0 +1,6 @@
+{
+  "name": "Manas Vihar Pharmacy",
+  "description": "Pharmacy e-commerce Android app with customer medicine store, cart & checkout, live support chat, complaints, offers, profile, and full admin management dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

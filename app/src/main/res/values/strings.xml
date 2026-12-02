@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Manas Vihar Pharmacy</string>
+    <string name="brand_name_upper">MANAS VIHAR PHARMACY</string>
+    <string name="brand_tagline">Your Health, Our Priority</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_offers">Offers</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="view_details">View Details</string>
+    <string name="buy_now">Buy Now</string>
+    <string name="rx_required_badge">Rx Required</string>
+    <string name="store_address">Shop 14, Manas Vihar Market, Indira Nagar, Lucknow, UP 226016</string>
+    <string name="store_phone">+91 98390 45120</string>
+    <string name="store_email">care@manasviharpharmacy.in</string>
+    <string name="store_hours">Mon – Sun: 7:30 AM – 11:00 PM (Emergency On-Call 24x7)</string>
+</resources>

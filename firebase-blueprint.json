@@ -1,0 +1,294 @@
+{
+  "entities": {
+    "Medicine": {
+      "title": "Medicine",
+      "description": "Pharmacy medicine or healthcare product in the Manas Vihar Pharmacy catalog.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full medicine or product name" },
+        "brandName": { "type": "string", "description": "Brand name" },
+        "manufacturer": { "type": "string", "description": "Manufacturer name" },
+        "composition": { "type": "string", "description": "Active pharmaceutical composition" },
+        "description": { "type": "string", "description": "Product usage and safety description" },
+        "category": { "type": "string", "description": "One of the 12 pharmacy categories" },
+        "strength": { "type": "string", "description": "Dosage strength (e.g. 500mg, 100ml)" },
+        "packSize": { "type": "string", "description": "Pack size (e.g. Strip of 15 tablets)" },
+        "mrp": { "type": "number", "description": "Maximum Retail Price in INR" },
+        "sellingPrice": { "type": "number", "description": "Discounted selling price in INR" },
+        "discountPercent": { "type": "integer", "description": "Discount percentage (0-95)" },
+        "stockQuantity": { "type": "integer", "description": "Available units in stock" },
+        "prescriptionRequired": { "type": "boolean", "description": "Whether valid prescription is mandatory" },
+        "featured": { "type": "boolean", "description": "Featured healthcare product flag" },
+        "popular": { "type": "boolean", "description": "Popular medicine flag" },
+        "bestSeller": { "type": "boolean", "description": "Best seller flag" },
+        "recentlyAdded": { "type": "boolean", "description": "Recently added flag" },
+        "imageData": { "type": "string", "description": "Optional image URL, res key, or base64 thumbnail" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["name", "brandName", "manufacturer", "composition", "category", "strength", "packSize", "mrp", "sellingPrice", "discountPercent", "stockQuantity", "prescriptionRequired", "featured", "popular", "bestSeller", "recentlyAdded", "createdAt", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional pharmacy offer or deal.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "offerType": { "type": "string", "enum": ["TODAY_SPECIAL", "WEEKLY_DEAL", "FESTIVAL", "HEALTHCARE", "COMBO", "LIMITED_TIME"] },
+        "discountLabel": { "type": "string" },
+        "couponCode": { "type": "string" },
+        "validUntilText": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "offerType", "discountLabel", "validUntilText", "active", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon code validated at checkout.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "description": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "maxDiscountAmount": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "description", "discountPercent", "maxDiscountAmount", "minOrderAmount", "active", "createdAt", "updatedAt"]
+    },
+    "PromoBanner": {
+      "title": "PromoBanner",
+      "description": "Home dashboard promotional slider banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "badgeText": { "type": "string" },
+        "ctaText": { "type": "string" },
+        "imageData": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "badgeText", "ctaText", "imageData", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer account with saved addresses and wishlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "defaultAddress": { "type": "string" },
+        "savedAddresses": { "type": "array" },
+        "wishlistIds": { "type": "array" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "BLOCKED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "savedAddresses", "wishlistIds", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Item inside a customer's shopping cart.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "medicineId": { "type": "string" },
+        "medicineName": { "type": "string" },
+        "brandName": { "type": "string" },
+        "strength": { "type": "string" },
+        "packSize": { "type": "string" },
+        "mrp": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "prescriptionRequired": { "type": "boolean" },
+        "imageData": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "medicineId", "medicineName", "brandName", "strength", "packSize", "mrp", "sellingPrice", "quantity", "prescriptionRequired", "createdAt", "updatedAt"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Customer-uploaded medical prescription requiring pharmacist verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "notes": { "type": "string" },
+        "imageData": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING_VERIFICATION", "VERIFIED", "REJECTED"] },
+        "pharmacistNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "patientName", "imageData", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer pharmacy order with tracking and prescription verification state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "UPI", "CARD", "NET_BANKING"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID"] },
+        "orderStatus": { "type": "string", "enum": ["PLACED", "PHARMACIST_VERIFYING", "CONFIRMED", "PACKED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] },
+        "hasRxItems": { "type": "boolean" },
+        "prescriptionId": { "type": "string" },
+        "prescriptionVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "customerPhone", "deliveryAddress", "items", "subtotal", "discountAmount", "deliveryFee", "totalAmount", "paymentMethod", "paymentStatus", "orderStatus", "hasRxItems", "prescriptionVerified", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Customer complaint, feedback, and rating submission.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "orderId": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "suggestion": { "type": "string" },
+        "rating": { "type": "integer" },
+        "imageData": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "IN_PROGRESS", "RESOLVED"] },
+        "adminResponse": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "mobileNumber", "category", "description", "rating", "status", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Live customer support thread metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "unreadByAdmin": { "type": "integer" },
+        "unreadByUser": { "type": "integer" },
+        "supportOnline": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "lastMessage", "unreadByAdmin", "unreadByUser", "supportOnline", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual support message inside a chat thread.",
+      "type": "object",
+      "properties": {
+        "chatUserId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["customer", "admin"] },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "PRESCRIPTION", "ORDER_QUERY"] },
+        "imageData": { "type": "string" },
+        "orderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatUserId", "senderId", "senderRole", "senderName", "text", "messageType", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Targeted or broadcast notification from pharmacy admin.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["ORDER", "OFFER", "PRESCRIPTION", "COMPLAINT", "GENERAL"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "title", "message", "type", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server-provisioned admin UID marker.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role marker documents (read-only)."
+    },
+    "/medicines/{medicineId}": {
+      "schema": { "$ref": "#/entities/Medicine" },
+      "description": "Publicly browsable pharmacy medicine catalog for signed-in users; admin-managed writes."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Promotional deals and offers; admin-managed writes."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupon codes; admin-managed writes."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/PromoBanner" },
+      "description": "Promotional banners for the home slider; admin-managed writes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile with PII; strictly isolated to owner and admin."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Customer's private shopping cart items."
+    },
+    "/prescriptions/{prescriptionId}": {
+      "schema": { "$ref": "#/entities/Prescription" },
+      "description": "Customer prescriptions isolated by userId; pharmacists/admins verify status."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by userId; admins update fulfillment and Rx verification."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Customer complaints and feedback isolated by userId; admins manage resolution."
+    },
+    "/chats/{chatUserId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Customer live support thread metadata."
+    },
+    "/chats/{chatUserId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Realtime chat messages between customer and pharmacy support."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Customer notifications scoped to targetUserId or ALL."
+    }
+  }
+}
